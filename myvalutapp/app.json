@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "DeviceVault",
+    "slug": "device-manager",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.devicevault.app",
+      "edgeToEdgeEnabled": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "10e4830f-b2a5-4590-bcaf-f76b56b39e91"
+      }
+    },
+    "owner": "team-aplha"
+  }
+}

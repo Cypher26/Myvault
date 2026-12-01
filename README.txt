@@ -1,21 +1,23 @@
-MyVault v2 — Website project
-============================
+MyVault — Complete Local Project
+================================
 
-Start here
-- login.html: Supabase email login and account creation
-- MyVault.html: upgraded dashboard with maintenance + repair trackers
-- index.html: redirects to MyVault.html
-- auth.js: authentication/session handling
-- supabase-config.js: your Supabase project URL and publishable key
-- SETUP.md: full setup instructions
+Run with the local backend (recommended)
+1. Install Node.js 18 or later.
+2. Extract the project ZIP.
+3. Double-click start-server.bat, or open a terminal in this folder and run: npm start
+4. Open http://localhost:8000
 
-Quick start
-1. Configure Supabase keys in supabase-config.js (see SETUP.md).
-2. In the project folder run: python -m http.server 8000
-3. Open http://localhost:8000/login.html
+The first launch includes an iPhone 18 Pro Max example with ₹30,000 down payment and a 12-month EMI estimate at illustrative 12% APR. You can open MyVault.html for a standalone browser version, or use the local backend below for login and per-account saving. The app includes local email/password registration and login. Passwords are stored as salted scrypt hashes. Each account's product data, documents metadata, EMI calculator plans with first due date/time, installment count and payment history, insurance policies, and reminder settings are saved separately under data/users/. Account profiles are saved in data/accounts.json. A health endpoint is available at http://localhost:8000/api/health.
 
-Trackers
-Maintenance records capture product, service type, date, cost, provider, next service date and notes. Repair cases capture product, issue, date, status, cost, service centre and notes.
+Use the download icon beside the notification bell to export one product with its related records as JSON, all product details as CSV, or a vault-data JSON backup.
 
-Important
-The login uses Supabase Auth after configuration. Product, document, EMI, maintenance and repair records remain in browser storage for now. They do not sync across devices or with the mobile app until a Supabase database + Row Level Security integration is added. Never put a service_role/secret key in frontend code.
+Files
+- index.html: Main app page.
+- myvault-upgrade.js: EMI, insurance, scanner, notification, and API integration.
+- server.js: Local API and static file server; no npm dependencies.
+- package.json: Start command.
+- MyVault.html: Single-file browser-only version.
+- start-server.bat: Windows launcher.
+
+Important limits
+This is a local backend, not a hosted production service. It does not include email verification, Google sign-in, password-reset emails, cloud sync, email delivery, or a hosted PostgreSQL database. Sessions are held in server memory and end when the server restarts. Product photos and policy files are stored in this browser's IndexedDB; the server stores their metadata. Catalog image search sends the product name, brand, and model to UPCitemdb after confirmation. The catalog scanner and OCR load libraries/services from the internet. Barcode camera scanning requires opening the localhost address.
